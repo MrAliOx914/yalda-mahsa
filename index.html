@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4a2028">
+<title>یلدای مهسا | یک شب برای تو</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--wine:#572630;--wine2:#783744;--cream:#fff4e5;--gold:#e8c58c;--ink:#39252a;--muted:#f6e8dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f8eee5;color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif}
+button{font:inherit;cursor:pointer}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:34px 22px;position:relative;overflow:hidden;color:var(--cream);background:radial-gradient(ellipse at 50% 20%,#94515a 0,#642d39 42%,#351d27 100%)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #e8c58c55;border-radius:50%;width:320px;height:320px;pointer-events:none}
+.hero:before{top:-190px;right:-140px}.hero:after{bottom:-220px;left:-120px;width:420px;height:420px}
+.glow{position:absolute;width:220px;height:220px;border-radius:50%;background:#e8c58c12;filter:blur(35px);top:20%;left:10%}
+.hero-inner{max-width:620px;position:relative;z-index:1}
+.eyebrow{letter-spacing:2px;color:var(--gold);font-size:.82rem}
+.pomegranate{font-size:clamp(4rem,18vw,7rem);filter:drop-shadow(0 10px 22px #1d0d13aa);margin:18px 0}
+h1{font-size:clamp(2rem,8vw,3.7rem);line-height:1.45;margin:0 0 12px;font-weight:700}
+.hero p{line-height:2;color:#f8e8df;margin:0 auto 28px;max-width:440px}
+.primary{border:0;border-radius:999px;background:var(--gold);color:#4b252d;padding:13px 27px;font-weight:700;box-shadow:0 8px 25px #1b0d1338}
+.primary:active{transform:translateY(1px)}
+.small-note{font-size:.78rem;color:#f4dccc;margin-top:16px}
+main{max-width:760px;margin:auto;padding:28px 16px 70px}
+.intro{text-align:center;padding:22px 10px 8px}
+.intro h2{color:var(--wine);font-size:1.55rem}
+.intro p{line-height:2;color:#795f5c}
+.steps{display:grid;gap:14px;margin-top:24px}
+.step{background:#fffaf4;border:1px solid #ead8c8;border-radius:22px;padding:20px;box-shadow:0 9px 26px #6c3b3010;display:flex;gap:15px;align-items:flex-start}
+.num{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f2dfcf;color:var(--wine);font-weight:800}
+.step h3{margin:0 0 5px;color:var(--wine);font-size:1.08rem}
+.step p{margin:0;color:#78625d;line-height:1.9;font-size:.92rem}
+.step button{margin-top:12px;border:1px solid #d9b99d;background:#fff7ed;color:var(--wine);padding:8px 14px;border-radius:999px}
+.panel{display:none;margin-top:18px;background:#fffaf4;border:1px solid #ead8c8;border-radius:22px;padding:22px;box-shadow:0 9px 26px #6c3b3010;animation:rise .35s ease}
+.panel.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.panel h2{color:var(--wine);margin:0 0 12px}
+.card-art{background:linear-gradient(145deg,#702f3c,#3c202b);border:1px solid #d9b77d;border-radius:18px;color:#fff0dd;text-align:center;padding:30px 20px}
+.card-art .fruit{font-size:3.3rem}.card-art h3{color:#f0d09a;font-size:1.55rem}
+.letter{background:#f5e6d5;padding:22px;border-radius:12px;line-height:2.2;white-space:pre-line;border:1px solid #e4cdb5}
+.placeholder{background:#f8eee5;border:1px dashed #caa98e;border-radius:15px;padding:24px;text-align:center;color:#765c56;line-height:2}
+audio,video{width:100%;margin-top:12px;border-radius:12px}
+.back{margin-top:15px;background:transparent;border:0;color:#80535a;text-decoration:underline}
+footer{text-align:center;color:#987b70;font-size:.8rem;padding:22px}
+.leaf{position:absolute;top:-30px;opacity:.5;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(min-width:650px){.steps{grid-template-columns:1fr 1fr}.step{min-height:150px}}
+</style>
+</head>
+<body>
+<section class="hero" id="home">
+  <div class="glow"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">یک یادگاری کوچک برای بلندترین شب سال</div>
+    <div class="pomegranate">🍎</div>
+    <h1>یلدای مهسا</h1>
+    <p>برای دختری که پاییز را دوست دارد؛<br>و برای شبی که می‌تواند کمی گرم‌تر و روشن‌تر باشد.</p>
+    <button class="primary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">شروع این شب ✨</button>
+    <div class="small-note">آرام‌آرام ورق بزن...</div>
+  </div>
+</section>
+<main id="journey">
+  <div class="intro">
+    <div style="font-size:2rem">🍂</div>
+    <h2>چند ایستگاه کوچک برای تو</h2>
+    <p>هر بخش را که دوست داشتی باز کن. این صفحه برای عجله کردن ساخته نشده.</p>
+  </div>
+  <div class="steps">
+    <article class="step"><div class="num">۱</div><div><h3>کارت‌پستال یلدا</h3><p>یک تبریک کوچک با رنگ‌وبوی انار و پاییز.</p><button onclick="showPanel('postcard')">باز کردن کارت</button></div></article>
+    <article class="step"><div class="num">۲</div><div><h3>نامه‌ای برای مهسا</h3><p>چند خط که می‌شود آرام و بی‌عجله خواند.</p><button onclick="showPanel('letter')">باز کردن نامه</button></div></article>
+    <article class="step"><div class="num">۳</div><div><h3>یک دقیقه از پاییز</h3><p>یک فیلم کوتاه با حال‌وهوای شب‌های بارانی.</p><button onclick="showPanel('film')">تماشای فیلم</button></div></article>
+    <article class="step"><div class="num">۴</div><div><h3>موسیقی این شب</h3><p>آهنگ‌هایی آرام برای یک شب طولانی.</p><button onclick="showPanel('music')">رفتن به پلی‌لیست</button></div></article>
+    <article class="step"><div class="num">۵</div><div><h3>فال حافظ</h3><p>یک مکث کوچک با شعر و آرزو.</p><button onclick="showPanel('hafez')">گرفتن فال</button></div></article>
+    <article class="step"><div class="num">۶</div><div><h3>یک آرزوی کوچک</h3><p>برای روزهای روشن‌تر و پاییزهای قشنگ‌تر.</p><button onclick="showPanel('wish')">خواندن آرزو</button></div></article>
+  </div>
+
+  <section class="panel" id="postcard"><div class="card-art"><div class="fruit">🍎</div><div>برای مهسا</div><h3>یلدات مبارک</h3><p>امیدوارم در بلندترین شب سال،<br>دلت گرمِ امید و فرداهایت روشن باشد.</p><div style="color:#e8c58c">با آرزوی قشنگ‌ترین اتفاق‌ها</div></div><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
+  <section class="panel" id="letter"><h2>نامه‌ای برای مهسا</h2><div class="letter">مهسای عزیز،
+
+پاییز فصل عجیبی‌ست؛
+انگار بلد است از میان رنگ‌ها و باران‌ها، برای آدم خاطره بسازد.
+
+می‌دانم شب یلدا برایت فقط یک تاریخ در تقویم نیست. امیدوارم امشب، هر جا که هستی، سهمی از گرما، آرامش و اتفاق‌های دوست‌داشتنی داشته باشی.
+
+آرزو می‌کنم زمستان پیش رو برایت پر از روزهایی باشد که با لبخند شروع می‌شوند.
+
+یلدایت گرم و دلت روشن.</div><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
+  <section class="panel" id="film"><h2>یک دقیقه از پاییز</h2><div class="placeholder">ویدئوی اختصاصی اینجا قرار می‌گیرد.<br>بعداً فایل ویدئو را با نام <b>autumn.mp4</b> در پوشه سایت قرار می‌دهیم.</div><video controls playsinline preload="metadata"><source src="autumn.mp4" type="video/mp4">مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.</video><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
+  <section class="panel" id="music"><h2>موسیقی این شب</h2><div class="placeholder">آهنگ بی‌کلام دلخواهت را بعداً با نام <b>playlist.mp3</b> در پوشه سایت قرار بده.</div><audio controls preload="none"><source src="playlist.mp3" type="audio/mpeg">مرورگر شما از پخش صدا پشتیبانی نمی‌کند.</audio><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
+  <section class="panel" id="hafez"><h2>فال حافظ</h2><div class="placeholder" id="fortune">برای گرفتن فال، دکمه زیر را بزن.</div><p style="text-align:center"><button class="primary" onclick="fortune()">نیت می‌کنم و فال می‌گیرم</button></p><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
+  <section class="panel" id="wish"><h2>یک آرزوی کوچک</h2><div class="card-art"><div class="fruit">🌙</div><h3>برای روزهای پیش رو</h3><p>امیدوارم هیچ پاییزی برایت بی‌بارانِ دلخواهت نماند،<br>هیچ یلدایی بی‌چراغ امید نگذرد،<br>و همیشه بهانه‌ای برای دوست داشتن زندگی پیدا کنی.</p></div><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
+</main>
+<footer>ساخته‌شده با حال‌وهوای پاییز و یلدا 🍂</footer>
+<script>
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));const el=document.getElementById(id);el.classList.add('active');el.scrollIntoView({behavior:'smooth',block:'center'});}
+function hidePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('journey').scrollIntoView({behavior:'smooth'});}
+const fortunes=[
+'رسید مژده که ایام غم نخواهد ماند؛ چنان نماند و چنین نیز هم نخواهد ماند.\\nتعبیر: روزهای سخت هم ماندگار نیستند؛ به روشناییِ بعد از شب امیدوار باش.',
+'یوسف گمگشته بازآید به کنعان، غم مخور؛ کلبه احزان شود روزی گلستان، غم مخور.\\nتعبیر: امید را نگه دار؛ گاهی گشایش از جایی می‌رسد که انتظارش را نداری.',
+'دوش وقت سحر از غصه نجاتم دادند؛ و اندر آن ظلمت شب آب حیاتم دادند.\\nتعبیر: پس از هر تاریکی، امکان شروعی تازه وجود دارد.'
+];
+function fortune(){document.getElementById('fortune').innerText=fortunes[Math.floor(Math.random()*fortunes.length)];}
+for(let i=0;i<12;i++){let l=document.createElement('span');l.className='leaf';l.textContent=['🍂','🍁'][i%2];l.style.left=Math.random()*100+'%';l.style.animationDuration=(9+Math.random()*12)+'s';l.style.animationDelay=(-Math.random()*18)+'s';l.style.fontSize=(14+Math.random()*15)+'px';document.querySelector('.hero').appendChild(l);}
+</script>
+</body>
+</html>
