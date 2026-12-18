@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#4a2028">
 <title>یلدای مهسا</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lalezar&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lalezar&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 :root{--wine:#572630;--gold:#e8c58c;--cream:#fff4e5;--ink:#39252a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8eee5;color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif}button{font:inherit;cursor:pointer}
 .hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:32px 22px;position:relative;overflow:hidden;color:var(--cream);background:radial-gradient(ellipse at 50% 20%,#94515a,#642d39 48%,#351d27)}
@@ -14,6 +14,23 @@ main{max-width:760px;margin:auto;padding:28px 16px 70px}.intro{text-align:center
 .card-art{background:radial-gradient(ellipse at 50% 0%,#8c4650,#642d39 48%,#3c202b);border:1px solid #d9b77d;border-radius:20px;color:#fff0dd;text-align:center;padding:32px 22px;box-shadow:inset 0 0 0 5px #ffffff08}.fruit{font-size:3.4rem}.to{color:#f5d9c3;margin:10px 0 18px}.card-art h3{color:#f0d09a;font-size:1.65rem;margin:0 0 22px}.card-copy{max-width:480px;margin:auto;font-size:1.04rem;line-height:2.25;white-space:pre-line}.signature{color:#f0d09a;margin-top:24px;font-size:.98rem}.signature span{display:inline-block;border-top:1px solid #e8c58c88;padding:12px 18px 0}
 .letter{background:#f5e6d5;padding:22px;border-radius:12px;line-height:2.2;white-space:pre-line;border:1px solid #e4cdb5}.placeholder{background:#f8eee5;border:1px dashed #caa98e;border-radius:15px;padding:24px;text-align:center;color:#765c56;line-height:2}audio,video{width:100%;margin-top:12px}footer{text-align:center;color:#987b70;font-size:.8rem;padding:22px}
 @media(min-width:650px){.steps{grid-template-columns:1fr 1fr}}
+
+/* Calligraphic Persian typography */
+.card-copy, .letter {
+  font-family: "Noto Nastaliq Urdu", "Aref Ruqaa", serif !important;
+  font-size: 1.18rem;
+  line-height: 2.65;
+  font-weight: 500;
+}
+.card-art .to, .signature {
+  font-family: "Aref Ruqaa", "Noto Nastaliq Urdu", serif !important;
+  line-height: 2.2;
+}
+.hero h1, .intro h2, .step h3, .panel h2, .card-art h3 {
+  font-family: "Lalezar", "Vazirmatn", serif !important;
+  font-weight: 400;
+}
+
 </style></head>
 <body>
 <section class="hero"><div class="hero-inner"><div class="eyebrow">یک یادگاری کوچک برای بلندترین شب سال</div><div class="pomegranate">🍎</div><h1>یلدای مهسا</h1><p>برای دختری که پاییز را دوست دارد؛<br>و برای شبی که می‌تواند کمی گرم‌تر و روشن‌تر باشد.</p><button class="primary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">شروع این شب ✨</button><div class="small-note">آرام‌آرام ورق بزن...</div></div></section>
