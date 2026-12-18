@@ -37,7 +37,7 @@ main{max-width:760px;margin:auto;padding:28px 16px 70px}.intro{text-align:center
 
 /* Nastaliq emphasis inspired by the supplied handwritten reference */
 .card-art .to, .card-copy, .letter, .signature {
-  font-family: "IranNastaliq", serif !important;
+  font-family: "Noto Nastaliq Urdu", "IranNastaliq", serif !important;
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -89,3 +89,24 @@ function hidePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList
 const fortunes=['رسید مژده که ایام غم نخواهد ماند؛ چنان نماند و چنین نیز هم نخواهد ماند.\nتعبیر: روزهای سخت هم ماندگار نیستند؛ به روشناییِ بعد از شب امیدوار باش.','یوسف گمگشته بازآید به کنعان، غم مخور؛ کلبه احزان شود روزی گلستان، غم مخور.\nتعبیر: امید را نگه دار؛ گاهی گشایش از جایی می‌رسد که انتظارش را نداری.','دوش وقت سحر از غصه نجاتم دادند؛ و اندر آن ظلمت شب آب حیاتم دادند.\nتعبیر: پس از هر تاریکی، امکان شروعی تازه وجود دارد.'];
 function fortune(){document.getElementById('fortune').innerText=fortunes[Math.floor(Math.random()*fortunes.length)];}
 </script></body></html>
+<style>
+/* Flowing Nastaliq inspired by the user's Shekasteh reference */
+.card-art .to, .card-copy, .letter, .signature {
+  font-family: "Noto Nastaliq Urdu", "IranNastaliq", serif !important;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.card-art .to { font-size: 1.35rem; line-height: 2.7; }
+.card-copy { font-size: 1.18rem; line-height: 3.15; text-align: center; }
+.letter { font-size: 1.18rem; line-height: 3.1; text-align: right; }
+.signature { font-size: 1.18rem; line-height: 2.8; }
+/* Preserve the existing bold Yalda title without changing its typeface. */
+.card-art h3 {
+  font-family: "Lalezar", "Vazirmatn", serif !important;
+  font-weight: 400;
+}
+@media (max-width: 420px) {
+  .card-copy { font-size: 1.08rem; line-height: 3; }
+  .letter { font-size: 1.08rem; line-height: 2.95; }
+}
+</style>
