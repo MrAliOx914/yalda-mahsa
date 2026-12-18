@@ -18,18 +18,36 @@ main{max-width:760px;margin:auto;padding:28px 16px 70px}.intro{text-align:center
 
 /* Calligraphic Persian typography */
 .card-copy, .letter {
-  font-family: "Iran Nastaliq", "Aref Ruqaa", serif !important;
-  font-size: 1.12rem;
-  line-height: 2.9;
-  font-weight: 500;
+  font-family: "IranNastaliq", "Aref Ruqaa", serif !important;
+  font-size: 1.28rem;
+  line-height: 3.05;
+  font-weight: 400;
+  text-align: center;
 }
 .card-art .to, .signature {
-  font-family: "Iran Nastaliq", "Aref Ruqaa", serif !important;
-  line-height: 2.2;
+  font-family: "IranNastaliq", "Aref Ruqaa", serif !important;
+  line-height: 2.7;
+  font-size: 1.3rem;
 }
 .hero h1, .intro h2, .step h3, .panel h2, .card-art h3 {
   font-family: "Lalezar", "Vazirmatn", serif !important;
   font-weight: 400;
+}
+
+
+/* Nastaliq emphasis inspired by the supplied handwritten reference */
+.card-art .to, .card-copy, .letter, .signature {
+  font-family: "IranNastaliq", serif !important;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.card-art .to { font-size: 1.45rem; line-height: 2.6; }
+.card-copy { font-size: 1.28rem; line-height: 3.05; }
+.letter { font-size: 1.25rem; line-height: 3; text-align: right; }
+.signature { font-size: 1.22rem; line-height: 2.7; }
+@media (max-width: 420px) {
+  .card-copy { font-size: 1.15rem; line-height: 2.9; }
+  .letter { font-size: 1.12rem; line-height: 2.85; }
 }
 
 </style></head>
