@@ -113,6 +113,80 @@ main{max-width:760px;margin:auto;padding:28px 16px 70px}.intro{text-align:center
   .letter p { margin-bottom: 10px; }
 }
 
+
+/* Reading-friendly letter typography: simple body text, calligraphy for emphasis. */
+#letter > h2 {
+  font-family: "DimaShekasteh", serif !important;
+  font-weight: 400;
+  line-height: 1.8;
+  margin: 0 0 10px;
+}
+#letter .letter {
+  font-family: "Vazirmatn", Tahoma, sans-serif !important;
+  font-size: 1rem;
+  line-height: 1.85;
+  text-align: right;
+  padding: 18px;
+}
+#letter .letter p {
+  margin: 0 0 5px;
+  line-height: inherit;
+}
+#letter .letter .letter-kurdish,
+#letter .letter .letter-subtitle,
+#letter .letter .letter-heading,
+#letter .letter .letter-callout,
+#letter .letter .letter-poem,
+#letter .letter .letter-ending,
+#letter .letter .letter-signoff {
+  font-family: "DimaShekasteh", serif !important;
+  font-weight: 400;
+  line-height: 2.15;
+}
+#letter .letter .letter-kurdish {
+  font-size: 1.45rem;
+  margin: 0 0 2px;
+}
+#letter .letter .letter-subtitle {
+  font-size: 1.08rem;
+  margin: 0 0 12px;
+}
+#letter .letter .letter-heading,
+#letter .letter .letter-callout {
+  font-size: 1.22rem;
+  font-weight: 700;
+  margin-top: 9px;
+  margin-bottom: 2px;
+  color: var(--wine);
+}
+#letter .letter .letter-poem {
+  font-size: 1.12rem;
+  text-align: center;
+  margin: 2px 0;
+}
+#letter .letter .letter-ending {
+  font-size: 1.32rem;
+  text-align: center;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  color: var(--wine);
+}
+#letter .letter .letter-signoff {
+  font-size: 1.12rem;
+  text-align: left;
+  margin-top: 5px;
+}
+@media (max-width: 420px) {
+  #letter .letter {
+    font-size: .96rem;
+    line-height: 1.82;
+    padding: 14px;
+  }
+  #letter .letter p { margin-bottom: 4px; }
+  #letter .letter .letter-heading,
+  #letter .letter .letter-callout { font-size: 1.14rem; }
+}
+
 </style></head>
 <body>
 <section class="hero"><div class="hero-inner"><div class="eyebrow">یک یادگاری کوچک برای بلندترین شب سال</div><div class="pomegranate">🍎</div><h1>یلدای مهسا</h1><p>برای دختری که پاییز را دوست دارد؛<br>و برای شبی که می‌تواند کمی گرم‌تر و روشن‌تر باشد.</p><button class="primary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">شروع این شب ✨</button><div class="small-note">آرام‌آرام ورق بزن...</div></div></section>
