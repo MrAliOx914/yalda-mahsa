@@ -50,6 +50,53 @@ main{max-width:760px;margin:auto;padding:28px 16px 70px}.intro{text-align:center
   .letter { font-size: 1.12rem; line-height: 2.85; }
 }
 
+
+/* Dima Shekasteh Free 2.001 — hosted webfont */
+@font-face {
+  font-family: "DimaShekasteh";
+  src: url("https://cdn.jsdelivr.net/gh/ahangarha/dima@master/DimaShekastehFree2.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+/* Use real Shekasteh Nastaliq for the handwritten/calligraphic areas. */
+.card-art .to,
+.card-copy,
+.letter,
+.signature {
+  font-family: "DimaShekasteh", "IranNastaliq", serif !important;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.card-art .to {
+  font-size: 1.48rem;
+  line-height: 2.8;
+}
+.card-copy {
+  font-size: 1.25rem;
+  line-height: 3.05;
+  text-align: center;
+}
+.letter {
+  font-size: 1.22rem;
+  line-height: 3;
+  text-align: right;
+}
+.signature {
+  font-size: 1.28rem;
+  line-height: 2.8;
+}
+/* Keep the bold Yalda title exactly in its existing display font. */
+.card-art h3 {
+  font-family: "Lalezar", "Vazirmatn", serif !important;
+  font-weight: 400;
+}
+@media (max-width: 420px) {
+  .card-copy { font-size: 1.12rem; line-height: 3; }
+  .letter { font-size: 1.1rem; line-height: 2.95; }
+}
+
 </style></head>
 <body>
 <section class="hero"><div class="hero-inner"><div class="eyebrow">یک یادگاری کوچک برای بلندترین شب سال</div><div class="pomegranate">🍎</div><h1>یلدای مهسا</h1><p>برای دختری که پاییز را دوست دارد؛<br>و برای شبی که می‌تواند کمی گرم‌تر و روشن‌تر باشد.</p><button class="primary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">شروع این شب ✨</button><div class="small-note">آرام‌آرام ورق بزن...</div></div></section>
