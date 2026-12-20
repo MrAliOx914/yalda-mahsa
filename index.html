@@ -9,7 +9,7 @@
 :root{--wine:#572630;--gold:#e8c58c;--cream:#fff4e5;--ink:#39252a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8eee5;color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif}button{font:inherit;cursor:pointer}
 .hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:32px 22px;position:relative;overflow:hidden;color:var(--cream);background:radial-gradient(ellipse at 50% 20%,#94515a,#642d39 48%,#351d27)}
-.hero-inner{max-width:620px;position:relative;z-index:1}.hero h1,.intro h2,.step h3,.panel h2,.card-art h3{font-family:"Lalezar","Vazirmatn",serif;font-weight:400;letter-spacing:.2px}.card-copy,.letter{font-family:"Aref Ruqaa","Vazirmatn",serif;font-size:1.22rem;line-height:2.05}.card-art .to,.signature{font-family:"Aref Ruqaa","Vazirmatn",serif;font-size:1.15rem}.eyebrow{color:var(--gold);font-size:.85rem}.pomegranate{font-size:6rem;margin:20px 0}h1{font-size:clamp(2rem,8vw,3.7rem);margin:0 0 12px}.hero p{line-height:2;color:#f8e8df}.primary{border:0;border-radius:999px;background:var(--gold);color:#4b252d;padding:13px 27px;font-weight:700}.small-note{font-size:.8rem;color:#f4dccc;margin-top:16px}
+.hero-inner{max-width:620px;position:relative;z-index:1}.hero h1,.intro h2,.step h3,.panel h2,.card-art h3{font-family:"Lalezar","Vazirmatn",serif;font-weight:400;letter-spacing:.2px}.card-copy,.letter{font-family:"Aref Ruqaa","Vazirmatn",serif;font-size:1.22rem;line-height:2.05}.card-art .to,.signature{font-family:"Aref Ruqaa","Vazirmatn",serif;font-size:1.15rem}.eyebrow{color:var(--gold);font-size:.85rem}.pomegranate{margin:20px 0;display:flex;justify-content:center}.pomegranate img{width:min(58vw,230px);height:min(58vw,230px);object-fit:cover;border-radius:50%;border:3px solid #d9b77d;box-shadow:0 12px 35px #0009,0 0 0 8px #e8c58c18;animation:rise-in 1s both}h1{font-size:clamp(2rem,8vw,3.7rem);margin:0 0 12px}.hero p{line-height:2;color:#f8e8df}.primary{border:0;border-radius:999px;background:var(--gold);color:#4b252d;padding:13px 27px;font-weight:700}.small-note{font-size:.8rem;color:#f4dccc;margin-top:16px}
 main{max-width:760px;margin:auto;padding:28px 16px 70px}.intro{text-align:center;padding:22px 10px 8px}.intro h2{color:var(--wine)}.intro p{line-height:2;color:#795f5c}.steps{display:grid;gap:14px;margin-top:24px}.step{background:#fffaf4;border:1px solid #ead8c8;border-radius:22px;padding:20px;display:flex;gap:15px;align-items:flex-start}.num{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f2dfcf;color:var(--wine);font-weight:800}.step h3{margin:0 0 5px;color:var(--wine)}.step p{margin:0;color:#78625d;line-height:1.9}.step button,.back{margin-top:12px;border:1px solid #d9b99d;background:#fff7ed;color:var(--wine);padding:8px 14px;border-radius:999px}
 .panel{display:none;margin-top:18px;background:#fffaf4;border:1px solid #ead8c8;border-radius:22px;padding:22px}.panel.active{display:block}.panel h2{color:var(--wine)}
 .card-art{background:radial-gradient(ellipse at 50% 0%,#8c4650,#642d39 48%,#3c202b);border:1px solid #d9b77d;border-radius:20px;color:#fff0dd;text-align:center;padding:32px 22px;box-shadow:inset 0 0 0 5px #ffffff08}.fruit{font-size:3.4rem}.to{color:#f5d9c3;margin:10px 0 18px}.card-art h3{color:#f0d09a;font-size:1.65rem;margin:0 0 22px}.card-copy{max-width:480px;margin:auto;font-size:1.04rem;line-height:2.25;white-space:pre-line}.signature{color:#f0d09a;margin-top:24px;font-size:.98rem}.signature span{display:inline-block;border-top:1px solid #e8c58c88;padding:12px 18px 0}
@@ -236,9 +236,16 @@ footer{color:#d7b8a6}
 .card-art{animation:rise-in .8s both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* Hafez fortune: Nastaliq for the verse, bold readable type for its meaning. */
+.fortune-result{display:grid;gap:18px;text-align:center;padding:24px 18px}
+.fortune-number{font-family:"Vazirmatn",Tahoma,sans-serif;font-weight:800;font-size:1.05rem;color:#e7b66f;padding:10px 14px;border:1px solid #79505a;border-radius:14px;justify-self:center;background:#24171a}
+.fortune-poem{font-family:"DimaShekasteh","IranNastaliq",serif;font-size:1.55rem;line-height:2.5;color:#f0d09a;white-space:pre-line;font-weight:400}
+.fortune-meaning{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:1rem;line-height:2.1;font-weight:800;color:#f2e6dc;text-align:right;border-top:1px solid #79505a;padding-top:14px}
+@media(max-width:420px){.fortune-poem{font-size:1.32rem;line-height:2.35}.fortune-meaning{font-size:.96rem}}
 </style></head>
 <body>
-<section class="hero"><div class="leaf-layer" aria-hidden="true"></div><div class="hero-inner"><div class="eyebrow">یک یادگاری کوچک برای بلندترین شب سال</div><div class="pomegranate">🍎</div><h1>یلدای مهسا</h1><p>برای دختری که پاییز را دوست دارد؛<br>و برای شبی که می‌تواند کمی گرم‌تر و روشن‌تر باشد.</p><button class="primary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">شروع این شب ✨</button><div class="small-note">آرام‌آرام ورق بزن...</div></div></section>
+<section class="hero"><div class="leaf-layer" aria-hidden="true"></div><div class="hero-inner"><div class="eyebrow">یک یادگاری کوچک برای بلندترین شب سال</div><div class="pomegranate"><img src="https://images.pexels.com/photos/5755488/pexels-photo-5755488.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="انارهای سرخ روی پس‌زمینهٔ تیره"></div><h1>یلدای مهسا</h1><p>برای دختری که پاییز را دوست دارد؛<br>و برای شبی که می‌تواند کمی گرم‌تر و روشن‌تر باشد.</p><button class="primary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">شروع این شب ✨</button><div class="small-note">آرام‌آرام ورق بزن...</div></div></section>
 <main id="journey"><section class="music-first" id="music-first" aria-label="پلی‌لیست موسیقی">
 <div class="music-first-kicker">اول از همه، موسیقی این شب 🎧</div>
 <h2>موسیقیِ مخصوص تو</h2>
@@ -341,7 +348,7 @@ footer{color:#d7b8a6}
 </div>
 <button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 <section class="panel" id="film"><h2>یک دقیقه از پاییز</h2><p style="line-height:2;color:#78625d">این فیلم کوتاه را از اینجا تماشا کن.</p><a class="back telegram-link" href="https://t.me/+4Bn9b13lqV4wNTQ8" target="_blank" rel="noopener noreferrer">تماشای فیلم در تلگرام</a><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
-<section class="panel" id="hafez"><h2>فال حافظ</h2><div class="placeholder" id="fortune">برای گرفتن فال، دکمه زیر را بزن.</div><p style="text-align:center"><button class="primary" onclick="fortune()">نیت می‌کنم و فال می‌گیرم</button></p><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
+<section class="panel" id="hafez"><h2>فال حافظ</h2><div class="placeholder fortune-result" id="fortune" aria-live="polite">برای گرفتن فال، دکمه زیر را بزن.</div><p style="text-align:center"><button class="primary" onclick="fortune()">نیت می‌کنم و فال می‌گیرم</button></p><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 <section class="panel" id="wish"><h2>یک آرزوی کوچک</h2><div class="card-art"><div class="fruit">🌙</div><h3>برای روزهای پیش رو</h3><p>امیدوارم هیچ پاییزی برایت بی‌بارانِ دلخواهت نماند،<br>هیچ یلدایی بی‌چراغ امید نگذرد،<br>و همیشه بهانه‌ای برای دوست داشتن زندگی پیدا کنی.</p></div><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 </main><footer>ساخته‌شده به عشق تو 💙</footer>
 <script>
@@ -399,6 +406,107 @@ const leafLayer=document.querySelector('.leaf-layer');
 
 function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));let e=document.getElementById(id);e.classList.add('active');e.scrollIntoView({behavior:'smooth',block:'center'});}
 function hidePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('journey').scrollIntoView({behavior:'smooth'});}
-const fortunes=['رسید مژده که ایام غم نخواهد ماند؛ چنان نماند و چنین نیز هم نخواهد ماند.\nتعبیر: روزهای سخت هم ماندگار نیستند؛ به روشناییِ بعد از شب امیدوار باش.','یوسف گمگشته بازآید به کنعان، غم مخور؛ کلبه احزان شود روزی گلستان، غم مخور.\nتعبیر: امید را نگه دار؛ گاهی گشایش از جایی می‌رسد که انتظارش را نداری.','دوش وقت سحر از غصه نجاتم دادند؛ و اندر آن ظلمت شب آب حیاتم دادند.\nتعبیر: پس از هر تاریکی، امکان شروعی تازه وجود دارد.'];
-function fortune(){document.getElementById('fortune').innerText=fortunes[Math.floor(Math.random()*fortunes.length)];}
+const GANJOOR_BASE='https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/';
+let hafezPoemRefs=null;
+let lastFortunePath=null;
+
+function collectGhazalRefs(value, out=[]){
+ if(!value || typeof value!=='object') return out;
+ if(Array.isArray(value)){ value.forEach(v=>collectGhazalRefs(v,out)); return out; }
+ const url=value.FullUrl||value.fullUrl||value.Url||value.url||'';
+ if(typeof url==='string' && /\/hafez\/ghazal\//.test(url) && !url.endsWith('/')){
+   const title=value.Title||value.title||'';
+   if(!out.some(x=>x.url===url)) out.push({url,title,id:value.Id||value.id||null});
+ }
+ Object.values(value).forEach(v=>{ if(v && typeof v==='object') collectGhazalRefs(v,out); });
+ return out;
+}
+async function getAllHafezGhazals(){
+ if(hafezPoemRefs) return hafezPoemRefs;
+ const response=await fetch(GANJOOR_BASE+'poets/hafez/ghazal/_cat.json');
+ if(!response.ok) throw new Error('دریافت فهرست غزل‌ها ناموفق بود.');
+ const category=await response.json();
+ const refs=collectGhazalRefs(category);
+ if(!refs.length) throw new Error('فهرست غزل‌ها در پاسخ منبع پیدا نشد.');
+ hafezPoemRefs=refs;
+ return refs;
+}
+function stripHtml(html){
+ const node=document.createElement('div'); node.innerHTML=html||'';
+ return (node.textContent||node.innerText||'').replace(/\r/g,'').trim();
+}
+function extractPoemText(poem){
+ if(typeof poem.PlainText==='string' && poem.PlainText.trim()) return poem.PlainText.trim();
+ if(typeof poem.Text==='string' && poem.Text.trim()) return poem.Text.trim();
+ if(typeof poem.HtmlText==='string' && poem.HtmlText.trim()) return stripHtml(poem.HtmlText);
+ const lines=[];
+ function walk(node){
+  if(!node) return;
+  if(Array.isArray(node)){node.forEach(walk);return;}
+  if(typeof node!=='object') return;
+  if(typeof node.First==='string' || typeof node.Second==='string'){
+   const a=node.First||'', b=node.Second||''; lines.push([a,b].filter(Boolean).join('    ')); return;
+  }
+  if(typeof node.Text==='string' && Object.keys(node).length<8){lines.push(node.Text);return;}
+  Object.entries(node).forEach(([k,v])=>{if(['Sections','Verses','Poem','Content'].includes(k)) walk(v);});
+ }
+ walk(poem.Sections||poem.Verses||poem);
+ return lines.join('\n').trim();
+}
+function ghazalNumber(ref, poem){
+ const slug=(ref.url.split('/').pop()||'').replace('.json','');
+ const fromSlug=slug.match(/(?:sh|gh|g)(\d+)/i);
+ if(fromSlug) return fromSlug[1];
+ const title=(poem.Title||poem.FullTitle||ref.title||'').toString();
+ const fromTitle=title.match(/(?:غزل|شماره)\s*(\d+)/);
+ return fromTitle?fromTitle[1]:(poem.Id||ref.id||'');
+}
+function buildInterpretation(text){
+ const t=text.replace(/\s+/g,' ');
+ const themes=[];
+ const tests=[
+  {re:/غم|درد|اشک|فراق|هجر|دوری|شبِ تار|اندوه/,name:'رنج و گذر از دشواری',body:'در بخش‌هایی از این غزل، زبان شعر به تجربهٔ رنج، دوری یا گذر از روزهای دشوار نزدیک می‌شود. این تصویرها را می‌توان دعوتی به دیدن احساسات بدون انکار آن‌ها دانست؛ دشواری بخشی از تجربهٔ انسانی است، اما تمام حقیقت زندگی نیست.'},
+  {re:/وصال|یار|جانان|معشوق|عشق|دلدار|دیدار/,name:'عشق و پیوند عاطفی',body:'حضور یار و زبان عاشقانه در این غزل، عشق را نیرویی اثرگذار بر نگاه شاعر به جهان نشان می‌دهد. در خوانش ادبی، این عشق می‌تواند هم تجربه‌ای انسانی و عاطفی باشد و هم نمادی از جست‌وجوی زیبایی، معنا و حقیقت.'},
+  {re:/صبر|شکیب|امید|سحر|صبح|بهار|گشایش|مژده/,name:'امید و شکیبایی',body:'نشانه‌های امید و انتظار در شعر یادآور این نکته‌اند که وضعیت امروز لزوماً وضعیت همیشگی نیست. پیام عملی چنین خوانشی، شتاب‌زده تصمیم نگرفتن و حفظ امید همراه با قدم‌های سنجیده است؛ نه انتظار منفعلانه و بی‌عمل.'},
+  {re:/زاهد|واعظ|ریا|خرقه|میخانه|رند|عیب|ملامت/,name:'صداقت و پرهیز از ظاهربینی',body:'تقابل‌هایی مانند رندی و زهدفروشی در زبان حافظ معمولاً نقد دورویی و داوری سطحی‌اند. این بخش را می‌توان دعوتی به صداقت با خویشتن، فروتنی و پرهیز از قضاوت دیگران تنها بر پایهٔ ظاهر دانست.'},
+  {re:/بخت|اقبال|دولت|فلک|چرخ|زمانه|روزگار|قسمت/,name:'دگرگونی روزگار و بخت',body:'اشاره به بخت و گردش روزگار، ناپایداری شرایط را برجسته می‌کند. خوانش متعادل آن این است که نه در کامیابی مغرور شویم و نه در ناکامی خود را از پیش شکست‌خورده بدانیم؛ شرایط تغییر می‌کنند و انتخاب‌های امروز همچنان اهمیت دارند.'},
+  {re:/خدا|حق|دعا|توبه|رحمت|غیب|تقدیر|آسمان/,name:'معنا، ایمان و نادانسته‌ها',body:'اشاره‌های معنوی غزل، انسان را با محدودیت دانسته‌هایش روبه‌رو می‌کند. می‌توان آن را دعوتی به تواضع، دعا و اعتماد همراه با خرد دانست؛ هیچ تعبیر فال نباید جای تصمیم‌گیری آگاهانه یا اختیار انسان را بگیرد.'}
+ ];
+ tests.forEach(x=>{if(x.re.test(t))themes.push(x);});
+ if(!themes.length) themes.push({name:'تأمل در پیام غزل',body:'برای فهم این غزل باید به تصویرها، لحن و نسبت میان بیت‌ها با هم توجه کرد. حافظ گاهی از زبان عاشقانه، گاهی از طنز و گاهی از نمادهای عرفانی استفاده می‌کند؛ بنابراین نباید یک بیت را جدا از کلیت شعر معنای قطعی دانست.'});
+ const opening='این غزل را بهتر است یک روایت پیوسته بخوانیم، نه مجموعه‌ای از بیت‌های جدا. لحن و تصویرهای آن، خواننده را به مکث و بازنگری در موضوعی دعوت می‌کند که در زندگی‌اش اهمیت دارد.';
+ const closing='جمع‌بندی فال: این شعر می‌تواند بهانه‌ای برای روشن‌تر دیدن احساسات و انتخاب‌هایت باشد؛ اما پیشگویی قطعی آینده نیست. در موضوع مهم زندگی، مضمون شعر را کنار واقعیت‌ها، گفت‌وگو و تصمیم سنجیده قرار بده.';
+ return [opening,...themes.map(x=>x.body), 'برداشت کاربردی: از خودت بپرس کدام تصویر یا بیتِ این غزل بیشتر با نیت و وضعیت فعلی‌ات ارتباط پیدا می‌کند. همان بخش می‌تواند نقطهٔ شروعی برای تأمل شخصی باشد؛ بدون اینکه معنای شعر را به یک پاسخ از پیش تعیین‌شده محدود کنی.',closing].join('\n\n');
+}
+async function fortune(){
+ const box=document.getElementById('fortune');
+ box.replaceChildren();
+ const loading=document.createElement('div');loading.className='fortune-meaning';loading.textContent='در حال گشودن دیوان حافظ...';box.append(loading);
+ try{
+  const refs=await getAllHafezGhazals();
+  let candidates=refs.filter(r=>r.url!==lastFortunePath);
+  if(!candidates.length)candidates=refs;
+  const selected=candidates[Math.floor(Math.random()*candidates.length)];
+  const path=selected.url.replace(/^\//,'').replace(/\.json$/,'')+'.json';
+  const response=await fetch(GANJOOR_BASE+path);
+  if(!response.ok) throw new Error('دریافت متن غزل ناموفق بود.');
+  const poemData=await response.json();
+  const poemText=extractPoemText(poemData);
+  if(!poemText) throw new Error('متن کامل این غزل در قالب قابل‌نمایش پیدا نشد.');
+  lastFortunePath=selected.url;
+  box.replaceChildren();
+  const heading=document.createElement('div');heading.className='fortune-number';
+  const number=ghazalNumber(selected,poemData);
+  heading.textContent=number?'غزل شمارهٔ '+number:(poemData.Title||selected.title||'غزلی از دیوان حافظ');
+  const poem=document.createElement('div');poem.className='fortune-poem';poem.textContent=poemText;
+  const meaningTitle=document.createElement('div');meaningTitle.className='fortune-number';meaningTitle.textContent='تعبیر و برداشت از غزل';
+  const meaning=document.createElement('div');meaning.className='fortune-meaning';meaning.style.whiteSpace='pre-line';meaning.textContent=buildInterpretation(poemText);
+  box.append(heading,poem,meaningTitle,meaning);
+ }catch(error){
+  box.replaceChildren();
+  const message=document.createElement('div');message.className='fortune-meaning';
+  message.textContent='فعلاً دریافت دیوان کامل ممکن نشد. برای نمایش همهٔ غزل‌ها اتصال اینترنت لازم است؛ کمی بعد دوباره امتحان کن. جزئیات: '+error.message;
+  box.append(message);
+ }
+}
 </script></body></html>
