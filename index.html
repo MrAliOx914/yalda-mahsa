@@ -263,7 +263,7 @@ footer{color:#d7b8a6}
 <div class="steps">
 <article class="step"><div class="num">۱</div><div><h3>کارت‌پستال یلدا</h3><p>یک تبریک کوچک با رنگ‌وبوی انار و پاییز.</p><button onclick="showPanel('postcard')">باز کردن کارت</button></div></article>
 <article class="step"><div class="num">۲</div><div><h3>نامه‌ای برای مهسا</h3><p>چند خط که می‌شود آرام و بی‌عجله خواند.</p><button onclick="showPanel('letter')">باز کردن نامه</button></div></article>
-<article class="step"><div class="num">۳</div><div><h3>یک دقیقه از پاییز</h3><p>یک فیلم کوتاه با حال‌وهوای شب‌های بارانی.</p><button onclick="showPanel('film')">تماشای فیلم</button></div></article>
+<article class="step"><div class="num">۳</div><div><h3>چند دقیقه از خاطرات</h3><p>یک فیلم کوتاه با حال‌وهوای شب‌های بارانی.</p><button onclick="showPanel('film')">تماشای فیلم</button></div></article>
 <article class="step"><div class="num">۴</div><div><h3>فال حافظ</h3><p>یک مکث کوچک با شعر و آرزو.</p><button onclick="showPanel('hafez')">گرفتن فال</button></div></article>
 <article class="step"><div class="num">۵</div><div><h3>یک آرزوی کوچک</h3><p>برای روزهای روشن‌تر و پاییزهای قشنگ‌تر.</p><button onclick="showPanel('wish')">خواندن آرزو</button></div></article></div>
 <section class="panel" id="postcard"><div class="card-art"><div class="fruit">🍎</div><div class="to">برای مهسا</div><h3>یلدایت مبارک</h3><div class="card-copy">مهسا جان،
@@ -348,7 +348,7 @@ footer{color:#d7b8a6}
   <p class="letter-signoff">از طرف همونی که کسی نمی‌خوادش...</p>
 </div>
 <button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
-<section class="panel" id="film"><h2>یک دقیقه از پاییز</h2><p style="line-height:2;color:#78625d">این فیلم کوتاه را از اینجا تماشا کن.</p><a class="back telegram-link" href="https://t.me/+4Bn9b13lqV4wNTQ8" target="_blank" rel="noopener noreferrer">تماشای فیلم در تلگرام</a><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
+<section class="panel" id="film"><h2>چند دقیقه از خاطرات</h2><p style="line-height:2;color:#78625d">این فیلم کوتاه را از اینجا تماشا کن.</p><a class="back telegram-link" href="https://t.me/+4Bn9b13lqV4wNTQ8" target="_blank" rel="noopener noreferrer">تماشای فیلم در تلگرام</a><div class="placeholder" style="margin-top:18px"><p style="margin:0 0 8px">اگر لینک بالا باز نشد، لینک کانال را کپی کن و در Saved Messages تلگرام بفرست؛ بعد روی همان لینک بزن تا وارد کانال شوی.</p><button class="back" type="button" onclick="copyFilmChannelLink()">کپی لینک کانال</button><p id="film-copy-status" aria-live="polite" style="margin:8px 0 0;font-size:.9rem"></p></div><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 <section class="panel" id="hafez"><h2>فال حافظ</h2><div class="placeholder fortune-result" id="fortune" aria-live="polite">برای گرفتن فال، دکمه زیر را بزن.</div><p style="text-align:center"><button class="primary" onclick="fortune()">نیت می‌کنم و فال می‌گیرم</button></p><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 <section class="panel" id="wish"><h2>یک آرزوی کوچک</h2><div class="card-art"><div class="fruit">🌙</div><h3>برای روزهای پیش رو</h3><p>امیدوارم هیچ پاییزی برایت بی‌بارانِ دلخواهت نماند،<br>هیچ یلدایی بی‌چراغ امید نگذرد،<br>و همیشه بهانه‌ای برای دوست داشتن زندگی پیدا کنی.</p></div><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 </main><footer>ساخته‌شده به عشق تو 💙</footer>
@@ -430,24 +430,44 @@ const leafLayer=document.querySelector('.leaf-layer');
  el.style.setProperty('--drift',((i%2?1:-1)*(18+(i%4)*9))+'px');leafLayer.appendChild(el);
 });
 
+async function copyFilmChannelLink(){
+ const url='https://t.me/+4Bn9b13lqV4wNTQ8';
+ const status=document.getElementById('film-copy-status');
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(url);
+  }else{
+   const field=document.createElement('textarea');field.value=url;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+   const copied=document.execCommand('copy');field.remove();
+   if(!copied) throw new Error('copy unavailable');
+  }
+  status.textContent='لینک کانال کپی شد؛ حالا آن را در Saved Messages تلگرام جای‌گذاری کن.';
+ }catch(error){
+  status.textContent='کپی خودکار انجام نشد. لینک را دستی انتخاب و کپی کن: '+url;
+ }
+}
 function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));let e=document.getElementById(id);e.classList.add('active');e.scrollIntoView({behavior:'smooth',block:'center'});}
 function hidePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('journey').scrollIntoView({behavior:'smooth'});}
+// The active static export is mirrored under anas-rashid; keep the
+// Ganjoor namespace as a secondary source in case its mirror is available.
 const GANJOOR_BASES=[
- 'https://raw.githubusercontent.com/ganjoor/ganjoor-data/main/',
- 'https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/'
+ 'https://cdn.jsdelivr.net/gh/anas-rashid/ganjoor-data@main/',
+ 'https://raw.githubusercontent.com/anas-rashid/ganjoor-data/main/',
+ 'https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/',
+ 'https://raw.githubusercontent.com/ganjoor/ganjoor-data/main/'
 ];
 let hafezPoemRefs=null;
 let lastFortunePath=null;
 async function fetchGanjoorJson(path){
- let lastError=null;
+ let errors=[];
  for(const base of GANJOOR_BASES){
   try{
    const response=await fetch(base+path,{cache:'no-store'});
-   if(!response.ok) throw new Error('HTTP '+response.status);
+   if(!response.ok){errors.push(new URL(base).hostname+': HTTP '+response.status);continue;}
    return await response.json();
-  }catch(error){lastError=error;}
+  }catch(error){errors.push(new URL(base).hostname+': '+(error.message||'خطای شبکه'));}
  }
- throw lastError||new Error('منبع شعر در دسترس نیست.');
+ throw new Error(errors.join(' | ')||'منبع شعر در دسترس نیست.');
 }
 function collectGhazalRefs(category){
  const poems=Array.isArray(category?.Poems)?category.Poems:[];
