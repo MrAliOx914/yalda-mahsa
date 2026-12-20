@@ -243,6 +243,9 @@ footer{color:#d7b8a6}
 .fortune-poem{font-family:"DimaShekasteh","IranNastaliq",serif;font-size:1.55rem;line-height:2.5;color:#f0d09a;white-space:pre-line;font-weight:400}
 .fortune-meaning{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:1rem;line-height:2.1;font-weight:800;color:#f2e6dc;text-align:right;border-top:1px solid #79505a;padding-top:14px}
 @media(max-width:420px){.fortune-poem{font-size:1.32rem;line-height:2.35}.fortune-meaning{font-size:.96rem}}
+
+.film-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:12px}
+.film-actions .back{margin-top:0;cursor:pointer;font:inherit}
 </style></head>
 <body>
 <section class="hero"><div class="leaf-layer" aria-hidden="true"></div><div class="hero-inner"><div class="eyebrow">یک یادگاری کوچک برای بلندترین شب سال</div><div class="pomegranate"><img src="pomegranate-hero.png" alt="انارهای سرخ روی پس‌زمینهٔ تیره"></div><h1>یلدای مهسا</h1><p>برای دختری که پاییز را دوست دارد؛<br>و برای شبی که می‌تواند کمی گرم‌تر و روشن‌تر باشد.</p><button class="primary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">شروع این شب ✨</button><div class="small-note">آرام‌آرام ورق بزن...</div></div></section>
@@ -348,7 +351,7 @@ footer{color:#d7b8a6}
   <p class="letter-signoff">از طرف همونی که کسی نمی‌خوادش...</p>
 </div>
 <button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
-<section class="panel" id="film"><h2>چند دقیقه از خاطرات</h2><p style="line-height:2;color:#78625d">این فیلم کوتاه را از اینجا تماشا کن.</p><a class="back telegram-link" href="https://t.me/+4Bn9b13lqV4wNTQ8" target="_blank" rel="noopener noreferrer">تماشای فیلم در تلگرام</a><div class="placeholder" style="margin-top:18px"><p style="margin:0 0 8px">اگر لینک بالا باز نشد، لینک کانال را کپی کن و در Saved Messages تلگرام بفرست؛ بعد روی همان لینک بزن تا وارد کانال شوی.</p><button class="back" type="button" onclick="copyFilmChannelLink()">کپی لینک کانال</button><p id="film-copy-status" aria-live="polite" style="margin:8px 0 0;font-size:.9rem"></p></div><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
+<section class="panel" id="film"><h2>چند دقیقه از خاطرات</h2><p style="line-height:2;color:#78625d">این فیلم کوتاه را از اینجا تماشا کن.</p><div class="film-actions"><a class="back telegram-link" href="https://t.me/+4Bn9b13lqV4wNTQ8" target="_blank" rel="noopener noreferrer">تماشای فیلم در تلگرام</a><button class="back" type="button" onclick="copyFilmChannelLink()">کپی لینک کانال</button></div><p style="line-height:1.9;font-size:.92rem;color:#b9a6a0;margin:8px 0 0">اگر لینک مستقیم باز نشد، آن را کپی کن و در Saved Messages تلگرام بفرست.</p><p id="film-copy-status" aria-live="polite" style="margin:8px 0 0;font-size:.9rem"></p><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 <section class="panel" id="hafez"><h2>فال حافظ</h2><div class="placeholder fortune-result" id="fortune" aria-live="polite">برای گرفتن فال، دکمه زیر را بزن.</div><p style="text-align:center"><button class="primary" onclick="fortune()">نیت می‌کنم و فال می‌گیرم</button></p><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 <section class="panel" id="wish"><h2>یک آرزوی کوچک</h2><div class="card-art"><div class="fruit">🌙</div><h3>برای روزهای پیش رو</h3><p>امیدوارم هیچ پاییزی برایت بی‌بارانِ دلخواهت نماند،<br>هیچ یلدایی بی‌چراغ امید نگذرد،<br>و همیشه بهانه‌ای برای دوست داشتن زندگی پیدا کنی.</p></div><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 </main><footer>ساخته‌شده به عشق تو 💙</footer>
