@@ -352,7 +352,7 @@ footer{color:#d7b8a6}
 </div>
 <button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 <section class="panel" id="film"><h2>چند دقیقه از خاطرات</h2><p style="line-height:2;color:#78625d">این فیلم کوتاه را از اینجا تماشا کن.</p><div class="film-actions"><a class="back telegram-link" href="https://t.me/+4Bn9b13lqV4wNTQ8" target="_blank" rel="noopener noreferrer">تماشای فیلم در تلگرام</a><button class="back" type="button" onclick="copyFilmChannelLink()">کپی لینک کانال</button></div><p style="line-height:1.9;font-size:.92rem;color:#b9a6a0;margin:8px 0 0">اگر لینک مستقیم باز نشد، آن را کپی کن و در Saved Messages تلگرام بفرست.</p><p id="film-copy-status" aria-live="polite" style="margin:8px 0 0;font-size:.9rem"></p><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
-<section class="panel" id="hafez"><h2>فال حافظ</h2><div class="placeholder fortune-result" id="fortune" aria-live="polite">برای گرفتن فال، دکمه زیر را بزن.</div><p style="text-align:center"><button class="primary" onclick="fortune()">نیت می‌کنم و فال می‌گیرم</button></p><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
+<section class="panel" id="hafez"><h2>فال حافظ</h2><div class="placeholder fortune-result" id="fortune" aria-live="polite">برای گرفتن فال، دکمه زیر را بزن.</div><p style="text-align:center"><button class="primary" onclick="fortune()">نیت می‌کنم و فال می‌گیرم</button></p><p id="hafez-cache-status" aria-live="polite" style="text-align:center;color:#b9a6a0;font-size:.82rem;line-height:1.8">با اولین اتصال، غزل‌ها روی همین دستگاه ذخیره می‌شوند تا بعداً آفلاین هم در دسترس باشند.</p><p style="text-align:center;color:#9e8a84;font-size:.76rem">متن شعر و شرح بیت‌ها: گنجور (ganjoor.net)</p><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 <section class="panel" id="wish"><h2>یک آرزوی کوچک</h2><div class="card-art"><div class="fruit">🌙</div><h3>برای روزهای پیش رو</h3><p>امیدوارم هیچ پاییزی برایت بی‌بارانِ دلخواهت نماند،<br>هیچ یلدایی بی‌چراغ امید نگذرد،<br>و همیشه بهانه‌ای برای دوست داشتن زندگی پیدا کنی.</p></div><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 </main><footer>ساخته‌شده به عشق تو 💙</footer>
 <script>
@@ -451,140 +451,163 @@ async function copyFilmChannelLink(){
 }
 function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));let e=document.getElementById(id);e.classList.add('active');e.scrollIntoView({behavior:'smooth',block:'center'});}
 function hidePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('journey').scrollIntoView({behavior:'smooth'});}
-// The active static export is mirrored under anas-rashid; keep the
-// Ganjoor namespace as a secondary source in case its mirror is available.
+// Hafez fortune: verified Ganjoor static-data paths + IndexedDB offline cache.
+// Poems are cached on this device after first successful download.
 const GANJOOR_BASES=[
- 'https://cdn.jsdelivr.net/gh/anas-rashid/ganjoor-data@main/',
- 'https://raw.githubusercontent.com/anas-rashid/ganjoor-data/main/',
  'https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/',
  'https://raw.githubusercontent.com/ganjoor/ganjoor-data/main/'
 ];
+const HAFEZ_DB_NAME='yalda-mahsa-hafez-v1';
+const HAFEZ_STORE='files';
 let hafezPoemRefs=null;
 let lastFortunePath=null;
+let hafezWarmupStarted=false;
+let hafezCachedCount=0;
+let hafezTotalCount=0;
+function openHafezDB(){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window)){reject(new Error('مرورگر ذخیره‌سازی آفلاین را پشتیبانی نمی‌کند.'));return;}
+  const request=indexedDB.open(HAFEZ_DB_NAME,1);
+  request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(HAFEZ_STORE))db.createObjectStore(HAFEZ_STORE);};
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error||new Error('خطا در ساخت حافظه آفلاین'));
+ });
+}
+async function hafezCacheGet(key){
+ try{const db=await openHafezDB();return await new Promise((resolve,reject)=>{const tx=db.transaction(HAFEZ_STORE,'readonly');const req=tx.objectStore(HAFEZ_STORE).get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close();});}catch(e){return null;}
+}
+async function hafezCacheSet(key,value){
+ try{const db=await openHafezDB();await new Promise((resolve,reject)=>{const tx=db.transaction(HAFEZ_STORE,'readwrite');tx.objectStore(HAFEZ_STORE).put(value,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();return true;}catch(e){console.warn('Hafez offline cache unavailable',e);return false;}
+}
+function hafezStatus(message){
+ const old=document.getElementById('hafez-cache-status');
+ if(old)old.textContent=message;
+}
 async function fetchGanjoorJson(path){
- let errors=[];
+ const cached=await hafezCacheGet(path);
+ if(cached)return cached;
+ const errors=[];
  for(const base of GANJOOR_BASES){
   try{
-   const response=await fetch(base+path,{cache:'no-store'});
+   const response=await fetch(base+path,{cache:'force-cache'});
    if(!response.ok){errors.push(new URL(base).hostname+': HTTP '+response.status);continue;}
-   return await response.json();
+   const data=await response.json();
+   await hafezCacheSet(path,data);
+   return data;
   }catch(error){errors.push(new URL(base).hostname+': '+(error.message||'خطای شبکه'));}
  }
  throw new Error(errors.join(' | ')||'منبع شعر در دسترس نیست.');
 }
 function collectGhazalRefs(category){
  const poems=Array.isArray(category?.Poems)?category.Poems:[];
- const refs=poems.map(item=>({
+ return poems.map(item=>({
   url:item.FullUrl||item.fullUrl||item.Url||item.url||'',
   title:item.Title||item.title||'',
   id:item.Id||item.id||null
  })).filter(item=>/^\/hafez\/ghazal\/sh\d+$/i.test(item.url));
- return refs;
 }
 async function getAllHafezGhazals(){
- if(hafezPoemRefs) return hafezPoemRefs;
- try{
-  const category=await fetchGanjoorJson('poets/hafez/ghazal/_cat.json');
-  const refs=collectGhazalRefs(category);
-  if(refs.length){hafezPoemRefs=refs;return refs;}
- }catch(error){
-  console.warn('Ganjoor category index unavailable; using slug fallback.',error);
- }
- // Fallback: the published Hafez ghazal URLs use sh<number> slugs.
- // Probe a randomized set so the fortune can still work if the category index is unavailable.
- const ids=Array.from({length:495},(_,i)=>i+1).sort(()=>Math.random()-.5);
- const found=[];
- for(const id of ids){
-  try{
-   const path='poets/hafez/ghazal/sh'+id+'.json';
-   const poem=await fetchGanjoorJson(path);
-   if(extractPoemText(poem)) found.push({url:'/hafez/ghazal/sh'+id,title:poem.Title||'',id:poem.Id||id});
-   if(found.length>=12) break;
-  }catch(e){ /* try another published slug */ }
- }
- if(!found.length) throw new Error('فهرست و غزل‌های حافظ از منبع گنجور دریافت نشدند.');
- hafezPoemRefs=found;
- return found;
+ if(hafezPoemRefs)return hafezPoemRefs;
+ const categoryPath='poets/hafez/ghazal/_cat.json';
+ const category=await fetchGanjoorJson(categoryPath);
+ const refs=collectGhazalRefs(category);
+ if(!refs.length)throw new Error('فهرست غزل‌های حافظ در دادهٔ منبع خالی است.');
+ hafezPoemRefs=refs;
+ hafezTotalCount=refs.length;
+ const cached=await Promise.all(refs.map(r=>hafezCacheGet(r.url.replace(/^\//,'').replace(/\.json$/,'')+'.json')));
+ hafezCachedCount=cached.filter(Boolean).length;
+ hafezStatus('نسخه آفلاین: '+hafezCachedCount+' از '+hafezTotalCount+' غزل روی این دستگاه ذخیره شده است.');
+ startHafezOfflineWarmup(refs);
+ return refs;
+}
+function startHafezOfflineWarmup(refs){
+ if(hafezWarmupStarted)return;
+ hafezWarmupStarted=true;
+ (async()=>{
+  const pending=[];
+  for(const ref of refs){
+   const path=ref.url.replace(/^\//,'')+'.json';
+   if(!(await hafezCacheGet(path)))pending.push(path);
+  }
+  let done=hafezCachedCount;
+  hafezStatus('در حال آماده‌سازی نسخه آفلاین فال حافظ: '+done+' از '+refs.length+' غزل');
+  for(let i=0;i<pending.length;i+=3){
+   const batch=pending.slice(i,i+3);
+   const results=await Promise.allSettled(batch.map(path=>fetchGanjoorJson(path)));
+   done+=results.filter(r=>r.status==='fulfilled').length;
+   hafezStatus('در حال آماده‌سازی نسخه آفلاین فال حافظ: '+done+' از '+refs.length+' غزل');
+   await new Promise(resolve=>setTimeout(resolve,180));
+  }
+  hafezCachedCount=done;
+  hafezStatus(done===refs.length?'آماده شد: همهٔ '+refs.length+' غزل برای استفادهٔ آفلاین روی این دستگاه ذخیره شدند.':'نسخه آفلاین ناقص است: '+done+' از '+refs.length+' غزل ذخیره شد؛ برای تکمیل، دوباره سایت را با اینترنت باز کن.');
+ })().catch(error=>{console.warn('Hafez offline preparation failed',error);hafezStatus('ذخیره‌سازی آفلاین کامل نشد؛ فال آنلاین همچنان قابل استفاده است.');});
 }
 function stripHtml(html){
- const node=document.createElement('div'); node.innerHTML=html||'';
+ const node=document.createElement('div');node.innerHTML=html||'';
  return (node.textContent||node.innerText||'').replace(/\r/g,'').trim();
 }
 function extractPoemText(poem){
  const sections=Array.isArray(poem.Sections)?poem.Sections:[];
  const sectionTexts=sections.map(section=>{
-  if(typeof section.PlainText==='string' && section.PlainText.trim()) return section.PlainText.trim();
-  if(typeof section.HtmlText==='string' && section.HtmlText.trim()) return stripHtml(section.HtmlText);
+  if(typeof section.PlainText==='string'&&section.PlainText.trim())return section.PlainText.trim();
+  if(typeof section.HtmlText==='string'&&section.HtmlText.trim())return stripHtml(section.HtmlText);
   return '';
  }).filter(Boolean);
- if(sectionTexts.length) return sectionTexts.join('\n\n');
+ if(sectionTexts.length)return sectionTexts.join('\n\n');
  const verses=Array.isArray(poem.Verses)?poem.Verses:[];
  if(verses.length){
   const pairs=[];let currentIndex=null;let pair=[];
   verses.forEach(v=>{
    const idx=v.CoupletIndex??v.VOrder;
-   if(currentIndex!==null && idx!==currentIndex){if(pair.length)pairs.push(pair.join('    '));pair=[];}
+   if(currentIndex!==null&&idx!==currentIndex){if(pair.length)pairs.push(pair.join('    '));pair=[];}
    currentIndex=idx;
-   if(typeof v.Text==='string' && v.Text.trim()) pair.push(v.Text.trim());
+   if(typeof v.Text==='string'&&v.Text.trim())pair.push(v.Text.trim());
   });
   if(pair.length)pairs.push(pair.join('    '));
   if(pairs.length)return pairs.join('\n');
  }
- if(typeof poem.PlainText==='string' && poem.PlainText.trim()) return poem.PlainText.trim();
- if(typeof poem.Text==='string' && poem.Text.trim()) return poem.Text.trim();
- if(typeof poem.HtmlText==='string' && poem.HtmlText.trim()) return stripHtml(poem.HtmlText);
+ if(typeof poem.PlainText==='string'&&poem.PlainText.trim())return poem.PlainText.trim();
+ if(typeof poem.Text==='string'&&poem.Text.trim())return poem.Text.trim();
+ if(typeof poem.HtmlText==='string'&&poem.HtmlText.trim())return stripHtml(poem.HtmlText);
  return '';
 }
 function buildInterpretation(poem){
  const paragraphs=[];
- if(typeof poem.PoemSummary==='string' && poem.PoemSummary.trim()){
-  paragraphs.push('معنای کلی غزل: '+poem.PoemSummary.trim());
- }
+ if(typeof poem.PoemSummary==='string'&&poem.PoemSummary.trim())paragraphs.push('معنای کلی غزل: '+poem.PoemSummary.trim());
  const verses=Array.isArray(poem.Verses)?poem.Verses:[];
  const couplets=new Map();
- verses.forEach(v=>{
-  if(v.CoupletSummary && !couplets.has(v.CoupletIndex)) couplets.set(v.CoupletIndex,v.CoupletSummary.trim());
- });
- if(couplets.size){
-  paragraphs.push('معنی بیت‌به‌بیت:\n'+[...couplets.entries()].sort((a,b)=>a[0]-b[0]).map(([index,summary],i)=>(i+1)+'. '+summary).join('\n\n'));
- }
+ verses.forEach(v=>{if(v.CoupletSummary&&!couplets.has(v.CoupletIndex))couplets.set(v.CoupletIndex,v.CoupletSummary.trim());});
+ if(couplets.size)paragraphs.push('معنی بیت‌به‌بیت:\n'+[...couplets.entries()].sort((a,b)=>a[0]-b[0]).map(([index,summary],i)=>(i+1)+'. '+summary).join('\n\n'));
  paragraphs.push('برداشت فال: این غزل را در پیوند با نیت خودت بخوان؛ معنی بیت‌ها و فضای کلی شعر می‌توانند راهی برای تأمل باشند، نه پیش‌بینی قطعی آینده. در تصمیم‌های مهم، واقعیت‌ها و انتخاب آگاهانهٔ خودت را هم در نظر بگیر.');
  return paragraphs.join('\n\n');
 }
-function ghazalNumber(ref, poem){
+function ghazalNumber(ref,poem){
  const slug=(ref.url.split('/').pop()||'').replace('.json','');
- const fromSlug=slug.match(/(?:sh|gh|g)(\d+)/i);
- if(fromSlug) return fromSlug[1];
+ const fromSlug=slug.match(/(?:sh|gh|g)(\d+)/i);if(fromSlug)return fromSlug[1];
  const title=(poem.Title||poem.FullTitle||ref.title||'').toString();
  const fromTitle=title.match(/(?:غزل|شماره)\s*(\d+)/);
  return fromTitle?fromTitle[1]:(poem.Id||ref.id||'');
 }
 async function fortune(){
- const box=document.getElementById('fortune');
- box.replaceChildren();
+ const box=document.getElementById('fortune');box.replaceChildren();
  const loading=document.createElement('div');loading.className='fortune-meaning';loading.textContent='در حال گشودن دیوان حافظ...';box.append(loading);
  try{
   const refs=await getAllHafezGhazals();
-  let candidates=refs.filter(r=>r.url!==lastFortunePath);
-  if(!candidates.length)candidates=refs;
+  let candidates=refs.filter(r=>r.url!==lastFortunePath);if(!candidates.length)candidates=refs;
   const selected=candidates[Math.floor(Math.random()*candidates.length)];
-  const path=selected.url.replace(/^\//,'').replace(/\.json$/,'')+'.json';
-  const poemData=await fetchGanjoorJson(path);
-  const poemText=extractPoemText(poemData);
-  if(!poemText) throw new Error('متن کامل این غزل در قالب قابل‌نمایش پیدا نشد.');
-  lastFortunePath=selected.url;
-  box.replaceChildren();
+  const path=selected.url.replace(/^\//,'')+'.json';
+  const poemData=await fetchGanjoorJson(path);const poemText=extractPoemText(poemData);
+  if(!poemText)throw new Error('متن کامل این غزل در قالب قابل‌نمایش پیدا نشد.');
+  lastFortunePath=selected.url;box.replaceChildren();
   const heading=document.createElement('div');heading.className='fortune-number';
-  const number=ghazalNumber(selected,poemData);
-  heading.textContent=number?'غزل شمارهٔ '+number:(poemData.Title||selected.title||'غزلی از دیوان حافظ');
+  const number=ghazalNumber(selected,poemData);heading.textContent=number?'غزل شمارهٔ '+number:(poemData.Title||selected.title||'غزلی از دیوان حافظ');
   const poem=document.createElement('div');poem.className='fortune-poem';poem.textContent=poemText;
-  const meaningTitle=document.createElement('div');meaningTitle.className='fortune-number';meaningTitle.textContent='تعبیر و برداشت از غزل';
+  const meaningTitle=document.createElement('div');meaningTitle.className='fortune-number';meaningTitle.textContent='معنی و تعبیر غزل';
   const meaning=document.createElement('div');meaning.className='fortune-meaning';meaning.style.whiteSpace='pre-line';meaning.textContent=buildInterpretation(poemData);
   box.append(heading,poem,meaningTitle,meaning);
  }catch(error){
-  box.replaceChildren();
-  const message=document.createElement('div');message.className='fortune-meaning';
-  message.textContent='دریافت فال حافظ ناموفق بود. اتصال اینترنت را بررسی کن و دوباره امتحان کن. جزئیات خطا: '+error.message;
+  box.replaceChildren();const message=document.createElement('div');message.className='fortune-meaning';
+  message.textContent='فعلاً غزل تازه‌ای دریافت نشد. اگر قبلاً این غزل روی دستگاه ذخیره شده باشد، در حالت آفلاین هم نمایش داده می‌شود. جزئیات: '+error.message;
   box.append(message);
  }
 }
