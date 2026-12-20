@@ -377,7 +377,7 @@ function renderPlaylist(){
   const artist=document.createElement('span');artist.className='playlist-track-artist';artist.textContent=track.artist;
   copy.append(name,document.createElement('br'),artist);
   const marker=document.createElement('span');marker.className='track-playing';marker.textContent=index===currentTrack?'♫':'';
-  button.append(number,copy,marker);button.addEventListener('click',()=>loadTrack(index,true));list.append(button);
+  button.append(number,copy,marker);button.addEventListener('click',()=>loadTrack(index,false));list.append(button);
  });
 }
 function loadTrack(index,autoplay){
@@ -393,17 +393,32 @@ function loadTrack(index,autoplay){
  document.getElementById('download-track').href=track.src;
  document.getElementById('download-track').setAttribute('download',track.src.split('/').pop());
  renderPlaylist();
- if(autoplay) playlistAudio.play().catch(()=>{
-  status.textContent='پخش خودکار انجام نشد؛ یک بار دکمهٔ پخش را بزن.';
- });
+ // فقط هنگام پایان آهنگ، آهنگ بعدی به‌صورت خودکار پخش می‌شود؛ شروع اولیه خودکار نیست.
+ if(autoplay){
+  const playPromise=playlistAudio.play();
+  if(playPromise && typeof playPromise.catch==='function'){
+   playPromise.catch(()=>{status.textContent='برای ادامهٔ پخش، دکمهٔ Play را بزن.';});
+  }
+ }
 }
+const triedRawAudioFallback=new Set();
 playlistAudio.addEventListener('error',()=>{
  const track=playlistTracks[currentTrack];
- document.getElementById('audio-status').textContent='فایل «'+track.src+'» بارگذاری نشد. بررسی کن فایل دقیقاً با همین نام داخل پوشهٔ music در GitHub قرار گرفته باشد و حجم آن صفر نباشد.';
+ const status=document.getElementById('audio-status');
+ const rawUrl='https://raw.githubusercontent.com/MrAliOx914/yalda-mahsa/main/'+track.src;
+ if(!triedRawAudioFallback.has(track.src) && !playlistAudio.src.startsWith('https://raw.githubusercontent.com/')){
+  triedRawAudioFallback.add(track.src);
+  status.textContent='در حال امتحان مسیر جایگزین فایل موسیقی...';
+  playlistAudio.src=rawUrl;
+  playlistAudio.load();
+  document.getElementById('download-track').href=rawUrl;
+  return;
+ }
+ status.textContent='فایل موسیقی از هر دو مسیر سایت و GitHub دریافت نشد. لطفاً داخل پوشهٔ music بررسی کن نام فایل دقیقاً '+track.src.split('/').pop()+' باشد و فایل مستقیماً داخل همین پوشه باشد، نه داخل پوشهٔ تو در تو.';
 });
-document.getElementById('prev-track').addEventListener('click',()=>loadTrack(currentTrack-1,true));
-document.getElementById('next-track').addEventListener('click',()=>loadTrack(currentTrack+1,true));
-playlistAudio.addEventListener('ended',()=>loadTrack(currentTrack+1,true));
+document.getElementById('prev-track').addEventListener('click',()=>loadTrack(currentTrack-1,false));
+document.getElementById('next-track').addEventListener('click',()=>loadTrack(currentTrack+1,false));
+playlistAudio.addEventListener('ended',()=>{ loadTrack(currentTrack+1,true); });
 loadTrack(0,false);
 
 // Decorative autumn leaves in the opening scene.
@@ -436,19 +451,37 @@ async function fetchGanjoorJson(path){
 }
 function collectGhazalRefs(category){
  const poems=Array.isArray(category?.Poems)?category.Poems:[];
- return poems.map(item=>({
+ const refs=poems.map(item=>({
   url:item.FullUrl||item.fullUrl||item.Url||item.url||'',
   title:item.Title||item.title||'',
   id:item.Id||item.id||null
  })).filter(item=>/^\/hafez\/ghazal\/sh\d+$/i.test(item.url));
+ return refs;
 }
 async function getAllHafezGhazals(){
  if(hafezPoemRefs) return hafezPoemRefs;
- const category=await fetchGanjoorJson('poets/hafez/ghazal/_cat.json');
- const refs=collectGhazalRefs(category);
- if(!refs.length) throw new Error('فهرست غزل‌ها خالی یا با قالب ناشناخته دریافت شد.');
- hafezPoemRefs=refs;
- return refs;
+ try{
+  const category=await fetchGanjoorJson('poets/hafez/ghazal/_cat.json');
+  const refs=collectGhazalRefs(category);
+  if(refs.length){hafezPoemRefs=refs;return refs;}
+ }catch(error){
+  console.warn('Ganjoor category index unavailable; using slug fallback.',error);
+ }
+ // Fallback: the published Hafez ghazal URLs use sh<number> slugs.
+ // Probe a randomized set so the fortune can still work if the category index is unavailable.
+ const ids=Array.from({length:495},(_,i)=>i+1).sort(()=>Math.random()-.5);
+ const found=[];
+ for(const id of ids){
+  try{
+   const path='poets/hafez/ghazal/sh'+id+'.json';
+   const poem=await fetchGanjoorJson(path);
+   if(extractPoemText(poem)) found.push({url:'/hafez/ghazal/sh'+id,title:poem.Title||'',id:poem.Id||id});
+   if(found.length>=12) break;
+  }catch(e){ /* try another published slug */ }
+ }
+ if(!found.length) throw new Error('فهرست و غزل‌های حافظ از منبع گنجور دریافت نشدند.');
+ hafezPoemRefs=found;
+ return found;
 }
 function stripHtml(html){
  const node=document.createElement('div'); node.innerHTML=html||'';
@@ -502,23 +535,6 @@ function ghazalNumber(ref, poem){
  const title=(poem.Title||poem.FullTitle||ref.title||'').toString();
  const fromTitle=title.match(/(?:غزل|شماره)\s*(\d+)/);
  return fromTitle?fromTitle[1]:(poem.Id||ref.id||'');
-}
-function buildInterpretation(text){
- const t=text.replace(/\s+/g,' ');
- const themes=[];
- const tests=[
-  {re:/غم|درد|اشک|فراق|هجر|دوری|شبِ تار|اندوه/,name:'رنج و گذر از دشواری',body:'در بخش‌هایی از این غزل، زبان شعر به تجربهٔ رنج، دوری یا گذر از روزهای دشوار نزدیک می‌شود. این تصویرها را می‌توان دعوتی به دیدن احساسات بدون انکار آن‌ها دانست؛ دشواری بخشی از تجربهٔ انسانی است، اما تمام حقیقت زندگی نیست.'},
-  {re:/وصال|یار|جانان|معشوق|عشق|دلدار|دیدار/,name:'عشق و پیوند عاطفی',body:'حضور یار و زبان عاشقانه در این غزل، عشق را نیرویی اثرگذار بر نگاه شاعر به جهان نشان می‌دهد. در خوانش ادبی، این عشق می‌تواند هم تجربه‌ای انسانی و عاطفی باشد و هم نمادی از جست‌وجوی زیبایی، معنا و حقیقت.'},
-  {re:/صبر|شکیب|امید|سحر|صبح|بهار|گشایش|مژده/,name:'امید و شکیبایی',body:'نشانه‌های امید و انتظار در شعر یادآور این نکته‌اند که وضعیت امروز لزوماً وضعیت همیشگی نیست. پیام عملی چنین خوانشی، شتاب‌زده تصمیم نگرفتن و حفظ امید همراه با قدم‌های سنجیده است؛ نه انتظار منفعلانه و بی‌عمل.'},
-  {re:/زاهد|واعظ|ریا|خرقه|میخانه|رند|عیب|ملامت/,name:'صداقت و پرهیز از ظاهربینی',body:'تقابل‌هایی مانند رندی و زهدفروشی در زبان حافظ معمولاً نقد دورویی و داوری سطحی‌اند. این بخش را می‌توان دعوتی به صداقت با خویشتن، فروتنی و پرهیز از قضاوت دیگران تنها بر پایهٔ ظاهر دانست.'},
-  {re:/بخت|اقبال|دولت|فلک|چرخ|زمانه|روزگار|قسمت/,name:'دگرگونی روزگار و بخت',body:'اشاره به بخت و گردش روزگار، ناپایداری شرایط را برجسته می‌کند. خوانش متعادل آن این است که نه در کامیابی مغرور شویم و نه در ناکامی خود را از پیش شکست‌خورده بدانیم؛ شرایط تغییر می‌کنند و انتخاب‌های امروز همچنان اهمیت دارند.'},
-  {re:/خدا|حق|دعا|توبه|رحمت|غیب|تقدیر|آسمان/,name:'معنا، ایمان و نادانسته‌ها',body:'اشاره‌های معنوی غزل، انسان را با محدودیت دانسته‌هایش روبه‌رو می‌کند. می‌توان آن را دعوتی به تواضع، دعا و اعتماد همراه با خرد دانست؛ هیچ تعبیر فال نباید جای تصمیم‌گیری آگاهانه یا اختیار انسان را بگیرد.'}
- ];
- tests.forEach(x=>{if(x.re.test(t))themes.push(x);});
- if(!themes.length) themes.push({name:'تأمل در پیام غزل',body:'برای فهم این غزل باید به تصویرها، لحن و نسبت میان بیت‌ها با هم توجه کرد. حافظ گاهی از زبان عاشقانه، گاهی از طنز و گاهی از نمادهای عرفانی استفاده می‌کند؛ بنابراین نباید یک بیت را جدا از کلیت شعر معنای قطعی دانست.'});
- const opening='این غزل را بهتر است یک روایت پیوسته بخوانیم، نه مجموعه‌ای از بیت‌های جدا. لحن و تصویرهای آن، خواننده را به مکث و بازنگری در موضوعی دعوت می‌کند که در زندگی‌اش اهمیت دارد.';
- const closing='جمع‌بندی فال: این شعر می‌تواند بهانه‌ای برای روشن‌تر دیدن احساسات و انتخاب‌هایت باشد؛ اما پیشگویی قطعی آینده نیست. در موضوع مهم زندگی، مضمون شعر را کنار واقعیت‌ها، گفت‌وگو و تصمیم سنجیده قرار بده.';
- return [opening,...themes.map(x=>x.body), 'برداشت کاربردی: از خودت بپرس کدام تصویر یا بیتِ این غزل بیشتر با نیت و وضعیت فعلی‌ات ارتباط پیدا می‌کند. همان بخش می‌تواند نقطهٔ شروعی برای تأمل شخصی باشد؛ بدون اینکه معنای شعر را به یک پاسخ از پیش تعیین‌شده محدود کنی.',closing].join('\n\n');
 }
 async function fortune(){
  const box=document.getElementById('fortune');
