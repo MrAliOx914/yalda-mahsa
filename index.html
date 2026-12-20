@@ -187,6 +187,16 @@ main{max-width:760px;margin:auto;padding:28px 16px 70px}.intro{text-align:center
   #letter .letter .letter-callout { font-size: 1.14rem; }
 }
 
+
+.music-player{background:linear-gradient(145deg,#fff8ef,#f4e4d7);border:1px solid #dfc5ad;border-radius:20px;padding:18px;margin-top:14px}
+.music-heading{font-family:"Lalezar","Vazirmatn",sans-serif;color:var(--wine);font-size:1.15rem;line-height:1.9;text-align:center;margin:2px auto 18px;max-width:560px}
+.now-playing{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#6b303d,#3d202b);color:#fff3e5;padding:16px;border-radius:16px}
+.music-note{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:grid;place-items:center;background:#e8c58c;color:#572630;font-size:2rem}
+.track-info{min-width:0}.track-label{font-size:.72rem;color:#e8c58c}.track-title{font-weight:800;font-size:1.05rem;margin-top:3px}.track-artist{font-size:.85rem;color:#f0d9ca;margin-top:2px}
+#playlist-audio{width:100%;margin:14px 0 8px;accent-color:var(--wine)}
+.player-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 16px}.player-button{border:1px solid #d5b596;background:#fffaf4;color:var(--wine);border-radius:999px;padding:8px 15px;text-decoration:none;font:inherit;font-size:.86rem}.download-button{background:#e8c58c;border-color:#e8c58c;font-weight:700}
+.playlist-list{display:grid;gap:7px}.playlist-track{display:flex;align-items:center;gap:10px;width:100%;text-align:right;border:1px solid #ead8c8;border-radius:12px;background:#fffdf9;color:var(--ink);padding:10px 12px}.playlist-track.active{border-color:#9c5964;background:#f5e5e2}.track-number{color:#987b70;font-size:.78rem;min-width:22px}.playlist-track-copy{min-width:0;flex:1}.playlist-track-name{font-weight:700;font-size:.9rem}.playlist-track-artist{font-size:.76rem;color:#846c65;margin-top:2px}.track-playing{color:var(--wine);font-size:1.05rem}.music-hint{font-size:.78rem;color:#806a62;text-align:center;line-height:1.8;margin:14px 0 0}
+
 </style></head>
 <body>
 <section class="hero"><div class="hero-inner"><div class="eyebrow">یک یادگاری کوچک برای بلندترین شب سال</div><div class="pomegranate">🍎</div><h1>یلدای مهسا</h1><p>برای دختری که پاییز را دوست دارد؛<br>و برای شبی که می‌تواند کمی گرم‌تر و روشن‌تر باشد.</p><button class="primary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">شروع این شب ✨</button><div class="small-note">آرام‌آرام ورق بزن...</div></div></section>
@@ -281,11 +291,64 @@ main{max-width:760px;margin:auto;padding:28px 16px 70px}.intro{text-align:center
 </div>
 <button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 <section class="panel" id="film"><h2>یک دقیقه از پاییز</h2><p style="line-height:2;color:#78625d">این فیلم کوتاه را از اینجا تماشا کن.</p><a class="back telegram-link" href="https://t.me/+4Bn9b13lqV4wNTQ8" target="_blank" rel="noopener noreferrer">تماشای فیلم در تلگرام</a><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
-<section class="panel" id="music"><h2>موسیقی این شب</h2><div class="placeholder">فایل موسیقی بی‌کلام را با نام <b>playlist.mp3</b> کنار فایل index.html قرار بده.</div><audio controls preload="none"><source src="playlist.mp3" type="audio/mpeg"></audio><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
+<section class="panel" id="music">
+<h2>موسیقی این شب</h2>
+<div class="music-player">
+  <div class="music-heading">چند تا آهنگ به نمایندگی تمامی آهنگ هایی که منو یاد تو میندازن 💙</div>
+  <div class="now-playing"><div class="music-note">♫</div><div class="track-info"><div class="track-label">در حال پخش</div><div id="current-title" class="track-title">خفگی</div><div id="current-artist" class="track-artist">آریانفر</div></div></div>
+  <audio id="playlist-audio" controls preload="none"></audio>
+  <div class="player-actions"><button type="button" class="player-button" id="prev-track">قبلی</button><button type="button" class="player-button" id="next-track">بعدی</button><a class="player-button download-button" id="download-track" href="music/song1.mp3" download>دانلود آهنگ</a></div>
+  <div class="playlist-list" id="playlist-list"></div>
+  <p class="music-hint">برای پخش، یکی از آهنگ‌ها را انتخاب کن. با تمام شدن هر آهنگ، آهنگ بعدی پخش می‌شود.</p>
+</div>
+<button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 <section class="panel" id="hafez"><h2>فال حافظ</h2><div class="placeholder" id="fortune">برای گرفتن فال، دکمه زیر را بزن.</div><p style="text-align:center"><button class="primary" onclick="fortune()">نیت می‌کنم و فال می‌گیرم</button></p><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 <section class="panel" id="wish"><h2>یک آرزوی کوچک</h2><div class="card-art"><div class="fruit">🌙</div><h3>برای روزهای پیش رو</h3><p>امیدوارم هیچ پاییزی برایت بی‌بارانِ دلخواهت نماند،<br>هیچ یلدایی بی‌چراغ امید نگذرد،<br>و همیشه بهانه‌ای برای دوست داشتن زندگی پیدا کنی.</p></div><button class="back" onclick="hidePanels()">بازگشت به ایستگاه‌ها</button></section>
 </main><footer>ساخته‌شده با حال‌وهوای پاییز و یلدا 🍂</footer>
 <script>
+
+const playlistTracks=[
+ {title:'خفگی',artist:'آریانفر',src:'music/song1.mp3'},
+ {title:'Song From A Secret Garden',artist:'Secret Garden',src:'music/song2.mp3'},
+ {title:'وصیت ۲',artist:'ناجی',src:'music/song3.mp3'},
+ {title:'Ba Bzane',artist:'Mzhar Nasih',src:'music/song4.mp3'},
+ {title:'آدم برفی',artist:'پارسالیپ',src:'music/song5.mp3'},
+ {title:'سلام آخر',artist:'احسان خواجه امیری',src:'music/song6.mp3'},
+ {title:'سوز',artist:'MC Tes',src:'music/song7.mp3'},
+ {title:'آخ تو شب یلدای منی',artist:'علی مولایی',src:'music/song8.mp3'}
+];
+let currentTrack=0;
+const playlistAudio=document.getElementById('playlist-audio');
+function renderPlaylist(){
+ const list=document.getElementById('playlist-list');
+ list.innerHTML='';
+ playlistTracks.forEach((track,index)=>{
+  const button=document.createElement('button');button.type='button';button.className='playlist-track'+(index===currentTrack?' active':'');
+  const number=document.createElement('span');number.className='track-number';number.textContent=String(index+1).padStart(2,'0');
+  const copy=document.createElement('span');copy.className='playlist-track-copy';
+  const name=document.createElement('span');name.className='playlist-track-name';name.textContent=track.title;
+  const artist=document.createElement('span');artist.className='playlist-track-artist';artist.textContent=track.artist;
+  copy.append(name,document.createElement('br'),artist);
+  const marker=document.createElement('span');marker.className='track-playing';marker.textContent=index===currentTrack?'♫':'';
+  button.append(number,copy,marker);button.addEventListener('click',()=>loadTrack(index,true));list.append(button);
+ });
+}
+function loadTrack(index,autoplay){
+ currentTrack=(index+playlistTracks.length)%playlistTracks.length;
+ const track=playlistTracks[currentTrack];
+ playlistAudio.src=track.src;
+ document.getElementById('current-title').textContent=track.title;
+ document.getElementById('current-artist').textContent=track.artist;
+ document.getElementById('download-track').href=track.src;
+ document.getElementById('download-track').setAttribute('download',track.src.split('/').pop());
+ renderPlaylist();
+ if(autoplay) playlistAudio.play().catch(()=>{});
+}
+document.getElementById('prev-track').addEventListener('click',()=>loadTrack(currentTrack-1,true));
+document.getElementById('next-track').addEventListener('click',()=>loadTrack(currentTrack+1,true));
+playlistAudio.addEventListener('ended',()=>loadTrack(currentTrack+1,true));
+loadTrack(0,false);
+
 function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));let e=document.getElementById(id);e.classList.add('active');e.scrollIntoView({behavior:'smooth',block:'center'});}
 function hidePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('journey').scrollIntoView({behavior:'smooth'});}
 const fortunes=['رسید مژده که ایام غم نخواهد ماند؛ چنان نماند و چنین نیز هم نخواهد ماند.\nتعبیر: روزهای سخت هم ماندگار نیستند؛ به روشناییِ بعد از شب امیدوار باش.','یوسف گمگشته بازآید به کنعان، غم مخور؛ کلبه احزان شود روزی گلستان، غم مخور.\nتعبیر: امید را نگه دار؛ گاهی گشایش از جایی می‌رسد که انتظارش را نداری.','دوش وقت سحر از غصه نجاتم دادند؛ و اندر آن ظلمت شب آب حیاتم دادند.\nتعبیر: پس از هر تاریکی، امکان شروعی تازه وجود دارد.'];
